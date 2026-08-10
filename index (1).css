@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Day I Found You ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: linear-gradient(135deg, #fff7fa, #f4e8ef);
+            color: #3d2733;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 8%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+            align-items: center;
+        }
+
+        .small-title {
+            color: #9b5574;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .date {
+            display: inline-block;
+
+            padding: 10px 20px;
+
+            background: #f1d9e5;
+
+            border-radius: 30px;
+
+            color: #874d68;
+
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(55px, 8vw, 100px);
+            font-weight: normal;
+            line-height: .9;
+
+            margin-bottom: 30px;
+        }
+
+        .intro {
+            font-size: 19px;
+            line-height: 1.8;
+
+            max-width: 550px;
+        }
+
+        .button {
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 15px 28px;
+
+            background: #8d526c;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 40px;
+
+            transition: .3s;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            background: #703e55;
+        }
+
+
+        /* MAIN PHOTO */
+
+        .main-photo {
+            background: white;
+
+            padding: 12px;
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 25px 70px rgba(60, 30, 45, .2);
+
+            transform: rotate(2deg);
+        }
+
+        .main-photo img {
+            width: 100%;
+
+            display: block;
+
+            border-radius: 22px;
+        }
+
+
+        /* SECTIONS */
+
+        .section {
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 100px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 50px;
+
+            font-weight: normal;
+
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #765f6b;
+        }
+
+
+        /* MAP */
+
+        .map {
+            position: relative;
+
+            max-width: 850px;
+
+            margin: auto;
+        }
+
+        .map-line {
+            position: absolute;
+
+            left: 50%;
+
+            top: 0;
+            bottom: 0;
+
+            width: 3px;
+
+            background: repeating-linear-gradient(
+                to bottom,
+                #d29ab4 0px,
+                #d29ab4 10px,
+                transparent 10px,
+                transparent 20px
+            );
+
+            transform: translateX(-50%);
+        }
+
+        .location {
+            width: 45%;
+
+            padding: 30px;
+
+            background: white;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 15px 40px rgba(70,30,50,.1);
+
+            margin-bottom: 70px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .location:nth-child(even) {
+            margin-left: auto;
+        }
+
+        .pin {
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #8c526c;
+
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 22px;
+
+            margin-bottom: 18px;
+        }
+
+        .location h3 {
+            font-size: 26px;
+
+            margin-bottom: 15px;
+        }
+
+        .location p {
+            line-height: 1.8;
+
+            color: #6d5963;
+        }
+
+
+        /* GALLERY */
+
+        .gallery {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 35px;
+        }
+
+        .photo-card {
+            background: white;
+
+            padding: 12px;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 15px 45px rgba(70,30,50,.12);
+        }
+
+        .photo-card img {
+            width: 100%;
+
+            height: 650px;
+
+            object-fit: cover;
+
+            border-radius: 18px;
+
+            display: block;
+        }
+
+        .caption {
+            text-align: center;
+
+            padding: 20px;
+
+            font-size: 18px;
+        }
+
+
+        /* LOVE LETTER */
+
+        .letter {
+            max-width: 800px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 60px;
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 20px 55px rgba(70,30,50,.12);
+
+            font-size: 18px;
+
+            line-height: 1.9;
+        }
+
+        .heart {
+            text-align: center;
+
+            font-size: 40px;
+
+            margin-bottom: 20px;
+        }
+
+        .letter p {
+            margin-bottom: 20px;
+        }
+
+        .final {
+            text-align: center;
+
+            color: #8c526c;
+
+            font-size: 24px;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            padding: 50px 20px 80px;
+
+            color: #8c526c;
+        }
+
+
+        /* MOBILE */
+
+        @media(max-width: 800px) {
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .main-photo {
+                transform: rotate(0);
+            }
+
+            .map-line {
+                display: none;
+            }
+
+            .location {
+                width: 100%;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-card img {
+                height: auto;
+            }
+
+            .letter {
+                padding: 30px;
+            }
+
+            .section-title h2 {
+                font-size: 38px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <div>
+
+            <div class="small-title">
+                A little story about us
+            </div>
+
+            <div class="date">
+                Wednesday · 5 August 2026
+            </div>
+
+            <h1>
+                The Day<br>
+                I Found You ❤️
+            </h1>
+
+            <p class="intro">
+                Sometimes someone enters your life and an ordinary
+                day suddenly becomes a day worth remembering.
+            </p>
+
+            <br>
+
+            <p class="intro">
+                So I created this little map for the beginning
+                of our story.
+            </p>
+
+            <a href="#map" class="button">
+                Explore our story ↓
+            </a>
+
+        </div>
+
+
+        <!-- YOUR FIRST PICTURE -->
+
+        <div class="main-photo">
+
+            <img
+                src="src=images.jpeg"
+                alt="A beautiful memory"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     MAP
+========================= -->
+
+<section class="section" id="map">
+
+    <div class="section-title">
+
+        <div class="small-title">
+            Our little map
+        </div>
+
+        <h2>
+            Where it all began
+        </h2>
+
+        <p>
+            Not a map of places — a map of moments.
+        </p>
+
+    </div>
+
+
+    <div class="map">
+
+        <div class="map-line"></div>
+
+
+        <div class="location">
+
+            <div class="pin">
+                ❤️
+            </div>
+
+            <h3>
+                The Beginning
+            </h3>
+
+            <p>
+
+                <strong>
+                    Wednesday, 5 August 2026
+                </strong>
+
+                <br><br>
+
+                The day I found you.
+
+                A normal Wednesday became a date
+                worth remembering.
+
+            </p>
+
+        </div>
+
+
+        <div class="location">
+
+            <div class="pin">
+                ✨
+            </div>
+
+            <h3>
+                The First Memory
+            </h3>
+
+            <p>
+
+                This is the moment I decided that
+                this beginning deserved its own little
+                place on the internet.
+
+            </p>
+
+        </div>
+
+
+        <div class="location">
+
+            <div class="pin">
+                🌷
+            </div>
+
+            <h3>
+                The Next Chapter
+            </h3>
+
+            <p>
+
+                We don't know exactly where the road
+                will take us.
+
+                But every beautiful journey begins
+                somewhere.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     HER PICTURES
+========================= -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <div class="small-title">
+            The memories
+        </div>
+
+        <h2>
+            Beautiful moments ❤️
+        </h2>
+
+        <p>
+            Two pictures. One beautiful beginning.
+        </p>
+
+    </div>
+
+
+    <div class="gallery">
+
+
+        <!-- FIRST PICTURE -->
+
+        <div class="photo-card">
+
+            <img
+                src="src=images.jpeg"
+                alt="Beautiful memory"
+            >
+
+            <div class="caption">
+
+                The first little memory ❤️
+
+            </div>
+
+        </div>
+
+
+        <!-- SECOND PICTURE -->
+
+        <div class="photo-card">
+
+            <img
+                src="src=images2.jpeg"
+                alt="Beautiful memory"
+            >
+
+            <div class="caption">
+
+                Another beautiful moment ✨
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     LETTER
+========================= -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <div class="small-title">
+            A little message
+        </div>
+
+        <h2>
+            For you ❤️
+        </h2>
+
+    </div>
+
+
+    <div class="letter">
+
+        <div class="heart">
+            ♡
+        </div>
+
+
+        <p>
+            I don't know where every road will lead,
+            but I know that some beginnings are worth
+            remembering.
+        </p>
+
+
+        <p>
+            So I made this little map for you.
+            Not a map of countries or cities,
+            but a map of moments.
+        </p>
+
+
+        <p>
+            It starts on Wednesday, 5 August 2026 —
+            the day I found you.
+        </p>
+
+
+        <p>
+            I wanted to make something beautiful
+            because sometimes a person can enter
+            your life and make an ordinary day
+            feel completely different.
+        </p>
+
+
+        <p>
+            I hope that whenever you see this page,
+            you remember the beginning of our story.
+        </p>
+
+
+        <p class="final">
+
+            Here's to the beginning. ❤️
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<footer>
+
+    Made with ❤️
+
+    <br>
+
+    Wednesday · 5 August 2026
+
+</footer>
+
+
+</body>
+
+</html>
